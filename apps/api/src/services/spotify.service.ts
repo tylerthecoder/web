@@ -45,6 +45,8 @@ export default class SpotifyService {
 	) {
 		const clientId = this.configService.get<string>("SPOTIFY_CLIENT_ID");
 		const clientSecret = this.configService.get<string>("SPOTIFY_SECRET_ID");
+		const redirectUri = this.configService.get<string>("SPOTIFY_REDIRECT_URL")
+			?? "http://127.0.0.1:6006/me/spotify-callback";
 
 		if (!clientId || !clientSecret) {
 			throw new Error("Client ID or Client Secret not found");
@@ -53,7 +55,7 @@ export default class SpotifyService {
 		this.api = new SpotifyWebApi({
 			clientId,
 			clientSecret,
-			redirectUri: 'http://localhost:6006/me/spotify-callback',
+			redirectUri,
 		});
 	}
 
